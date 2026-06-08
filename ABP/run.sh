@@ -8,7 +8,7 @@ SRC="simulacao.cpp"
 
 EXEC="simulacao"
 
-T=500
+T=2000
 
 REQ=0.5
 
@@ -22,7 +22,7 @@ OUT_DIR="resultados"
 
 # você disse que possui 16 núcleos físicos
 
-TOTAL_CORES=12
+TOTAL_CORES=$(nproc)
 
 # quantidade de processos bash simultâneos
 N_JOBS=3
