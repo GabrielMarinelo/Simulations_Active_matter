@@ -8,7 +8,7 @@ SRC="simulacao.cpp"
 
 EXEC="simulacao"
 
-T=2000
+T=5000
 
 REQ=0.5
 
@@ -75,14 +75,7 @@ echo "======================================"
 echo "Compilando..."
 echo "======================================"
 
-g++ \
-    -O3 \
-    -ffast-math \
-    -march=native \
-    -fopenmp \
-    -std=c++17 \
-    "$SRC" \
-    -o "$EXEC"
+g++ -O3 -ffast-math -march=native -fopenmp -std=c++17 "$SRC" -o "$EXEC"
 
 if [ $? -ne 0 ]; then
 
@@ -137,11 +130,7 @@ run_simulation () {
 
     START=$(date +%s)
 
-    ./"$EXEC" \
-        $T \
-        $k \
-        $REQ \
-        $N_ENSAIOS \
+    ./"$EXEC" $T $k $REQ $N_ENSAIOS
 
     END=$(date +%s)
 
@@ -151,25 +140,11 @@ run_simulation () {
     # MOVE RESULTADOS
     # =========================================
 
-    mv Pr12_tau_*.txt \
-        "$OLDPWD/$RUN_DIR/" \
-        2>/dev/null
-
-    mv Pr_tau_*.txt \
-        "$OLDPWD/$RUN_DIR/" \
-        2>/dev/null
-
-    mv traj_tau_*.txt \
-        "$OLDPWD/$RUN_DIR/" \
-        2>/dev/null
-
-    mv fc_vs_tau.txt \
-        "$OLDPWD/$RUN_DIR/" \
-        2>/dev/null
-
-    mv tempos_vs_tau.txt \
-        "$OLDPWD/$RUN_DIR/" \
-        2>/dev/null
+    mv Pr12_tau_*.txt "$OLDPWD/$RUN_DIR/" 2>/dev/null
+    mv Pr_tau_*.txt "$OLDPWD/$RUN_DIR/" 2>/dev/null
+    mv traj_tau_*.txt "$OLDPWD/$RUN_DIR/" 2>/dev/null
+    mv fc_vs_tau.txt "$OLDPWD/$RUN_DIR/" 2>/dev/null
+    mv tempos_vs_tau.txt "$OLDPWD/$RUN_DIR/" 2>/dev/null
 
     cd "$OLDPWD" || exit
 
@@ -195,14 +170,7 @@ if [ "$USE_SINGLE_K" = true ]; then
 
 else
 
-    valores=(
-        0.005
-	0.02
-        0.05
-        0.1
-        0.5
-	0.9
-    )
+    valores=(0.01 0.05 0.07 0.1 0.5 0.7 0.9)
 
     # =========================================
     # PARALELIZAÇÃO CONTROLADA

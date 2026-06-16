@@ -36,7 +36,7 @@ int main(int argc, char* argv[]) {
     // PARÂMETROS
     // =========================================
 
-    const int N_particulas = 5;
+    const int N_particulas = 10;
 
     const double dt = 1e-3;
     const int Nt = int(T / dt);
@@ -60,7 +60,7 @@ int main(int argc, char* argv[]) {
     vector<double> tau(L);
 
     double tau_min = 0.5;
-    double tau_max = 200.0;
+    double tau_max = 100.0;
 
     for (int i = 0; i < L; i++) {
         double log_val = log10(tau_min) + (log10(tau_max) - log10(tau_min))*i/(L - 1);
@@ -100,7 +100,6 @@ int main(int argc, char* argv[]) {
 
         #pragma omp parallel
         {
-
             // =========================================
             // RNG PRIVADO
             // =========================================

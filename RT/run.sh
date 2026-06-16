@@ -75,14 +75,7 @@ echo "======================================"
 echo "Compilando..."
 echo "======================================"
 
-g++ \
-    -O3 \
-    -ffast-math \
-    -march=native \
-    -fopenmp \
-    -std=c++17 \
-    "$SRC" \
-    -o "$EXEC"
+g++ -O3 -ffast-math -march=native -fopenmp -std=c++17 "$SRC" -o "$EXEC"
 
 if [ $? -ne 0 ]; then
 
@@ -147,25 +140,11 @@ run_simulation () {
     # MOVE RESULTADOS
     # =========================================
 
-    mv Pr12_tau_*.txt \
-        "$OLDPWD/$RUN_DIR/" \
-        2>/dev/null
-
-    mv Pr_tau_*.txt \
-        "$OLDPWD/$RUN_DIR/" \
-        2>/dev/null
-
-    mv traj_tau_*.txt \
-        "$OLDPWD/$RUN_DIR/" \
-        2>/dev/null
-
-    mv fc_vs_tau.txt \
-        "$OLDPWD/$RUN_DIR/" \
-        2>/dev/null
-
-    mv tempos_vs_tau.txt \
-        "$OLDPWD/$RUN_DIR/" \
-        2>/dev/null
+    mv Pr12_tau_*.txt "$OLDPWD/$RUN_DIR/" 2>/dev/null
+    mv Pr_tau_*.txt "$OLDPWD/$RUN_DIR/" 2>/dev/null
+    mv traj_tau_*.txt "$OLDPWD/$RUN_DIR/" 2>/dev/null
+    mv fc_vs_tau.txt "$OLDPWD/$RUN_DIR/" 2>/dev/null
+    mv tempos_vs_tau.txt "$OLDPWD/$RUN_DIR/" 2>/dev/null
 
     cd "$OLDPWD" || exit
 
