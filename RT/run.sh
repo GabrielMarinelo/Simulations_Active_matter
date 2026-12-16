@@ -8,7 +8,7 @@ SRC="RT.cpp"
 
 EXEC="RT"
 
-T=2000
+T=15000
 
 REQ=0.5
 
@@ -130,7 +130,7 @@ run_simulation () {
 
     START=$(date +%s)
 
-    ./"$EXEC"  $T $k $REQ $N_ENSAIOS 
+    ./"$EXEC"  $T $k $REQ $N_ENSAIOS -g
 
     END=$(date +%s)
 
@@ -140,7 +140,6 @@ run_simulation () {
     # MOVE RESULTADOS
     # =========================================
 
-    mv Pr12_tau_*.txt "$OLDPWD/$RUN_DIR/" 2>/dev/null
     mv Pr_tau_*.txt "$OLDPWD/$RUN_DIR/" 2>/dev/null
     mv traj_tau_*.txt "$OLDPWD/$RUN_DIR/" 2>/dev/null
     mv fc_vs_tau.txt "$OLDPWD/$RUN_DIR/" 2>/dev/null
@@ -170,7 +169,7 @@ if [ "$USE_SINGLE_K" = true ]; then
 
 else
 
-    valores=(0.02 0.1 0.3 0.5 0.9)
+    valores=(0.06 0.07 0.08 0.09 0.1 0.2 0.3 0.4 0.5 0.6)
 
     # =========================================
     # PARALELIZAÇÃO CONTROLADA

@@ -2,14 +2,330 @@
 Compilando...
 ======================================
 ======================================
-Rodando com k=0.01
-======================================
-======================================
-Rodando com k=0.05
-======================================
-======================================
-Rodando com k=0.07
+Rodando com k=0.2
 ======================================
 Threads OpenMP = 4
-Threads OpenMP = 4
-Threads OpenMP = 4
+Novo mínimo encontrado: tau = 0.05   fc = 0.394768
+tau = 0.05 concluido
+Novo mínimo encontrado: tau = 0.0518537   fc = 0.383605
+tau = 0.0518537 concluido
+Novo mínimo encontrado: tau = 0.0537761   fc = 0.37293
+tau = 0.0537761 concluido
+Novo mínimo encontrado: tau = 0.0557698   fc = 0.362175
+tau = 0.0557698 concluido
+Novo mínimo encontrado: tau = 0.0578374   fc = 0.352068
+tau = 0.0578374 concluido
+Novo mínimo encontrado: tau = 0.0599817   fc = 0.341804
+tau = 0.0599817 concluido
+Novo mínimo encontrado: tau = 0.0622054   fc = 0.332418
+tau = 0.0622054 concluido
+Novo mínimo encontrado: tau = 0.0645116   fc = 0.322278
+tau = 0.0645116 concluido
+Novo mínimo encontrado: tau = 0.0669033   fc = 0.312686
+tau = 0.0669033 concluido
+Novo mínimo encontrado: tau = 0.0693837   fc = 0.303256
+tau = 0.0693837 concluido
+Novo mínimo encontrado: tau = 0.071956   fc = 0.294616
+tau = 0.071956 concluido
+Novo mínimo encontrado: tau = 0.0746237   fc = 0.285526
+tau = 0.0746237 concluido
+Novo mínimo encontrado: tau = 0.0773903   fc = 0.27698
+tau = 0.0773903 concluido
+Novo mínimo encontrado: tau = 0.0802594   fc = 0.268667
+tau = 0.0802594 concluido
+Novo mínimo encontrado: tau = 0.0832349   fc = 0.260442
+tau = 0.0832349 concluido
+Novo mínimo encontrado: tau = 0.0863208   fc = 0.251975
+tau = 0.0863208 concluido
+Novo mínimo encontrado: tau = 0.089521   fc = 0.244755
+tau = 0.089521 concluido
+Novo mínimo encontrado: tau = 0.0928399   fc = 0.237307
+tau = 0.0928399 concluido
+Novo mínimo encontrado: tau = 0.0962818   fc = 0.229603
+tau = 0.0962818 concluido
+Novo mínimo encontrado: tau = 0.0998514   fc = 0.222379
+tau = 0.0998514 concluido
+Novo mínimo encontrado: tau = 0.103553   fc = 0.215252
+tau = 0.103553 concluido
+Novo mínimo encontrado: tau = 0.107392   fc = 0.208798
+tau = 0.107392 concluido
+Novo mínimo encontrado: tau = 0.111374   fc = 0.201864
+tau = 0.111374 concluido
+Novo mínimo encontrado: tau = 0.115503   fc = 0.195553
+tau = 0.115503 concluido
+Novo mínimo encontrado: tau = 0.119785   fc = 0.189567
+tau = 0.119785 concluido
+Novo mínimo encontrado: tau = 0.124226   fc = 0.183485
+tau = 0.124226 concluido
+Novo mínimo encontrado: tau = 0.128831   fc = 0.177328
+tau = 0.128831 concluido
+Novo mínimo encontrado: tau = 0.133608   fc = 0.171756
+tau = 0.133608 concluido
+Novo mínimo encontrado: tau = 0.138561   fc = 0.166294
+tau = 0.138561 concluido
+Novo mínimo encontrado: tau = 0.143698   fc = 0.16088
+tau = 0.143698 concluido
+Novo mínimo encontrado: tau = 0.149026   fc = 0.155336
+tau = 0.149026 concluido
+Novo mínimo encontrado: tau = 0.15455   fc = 0.150405
+tau = 0.15455 concluido
+Novo mínimo encontrado: tau = 0.16028   fc = 0.145233
+tau = 0.16028 concluido
+Novo mínimo encontrado: tau = 0.166222   fc = 0.140495
+tau = 0.166222 concluido
+Novo mínimo encontrado: tau = 0.172385   fc = 0.135795
+tau = 0.172385 concluido
+Novo mínimo encontrado: tau = 0.178776   fc = 0.131448
+tau = 0.178776 concluido
+Novo mínimo encontrado: tau = 0.185404   fc = 0.127127
+tau = 0.185404 concluido
+Novo mínimo encontrado: tau = 0.192278   fc = 0.123169
+tau = 0.192278 concluido
+Novo mínimo encontrado: tau = 0.199406   fc = 0.118623
+tau = 0.199406 concluido
+Novo mínimo encontrado: tau = 0.206799   fc = 0.114771
+tau = 0.206799 concluido
+Novo mínimo encontrado: tau = 0.214466   fc = 0.110907
+tau = 0.214466 concluido
+Novo mínimo encontrado: tau = 0.222417   fc = 0.10735
+tau = 0.222417 concluido
+Novo mínimo encontrado: tau = 0.230662   fc = 0.103736
+tau = 0.230662 concluido
+Novo mínimo encontrado: tau = 0.239214   fc = 0.10021
+tau = 0.239214 concluido
+Novo mínimo encontrado: tau = 0.248083   fc = 0.0968884
+tau = 0.248083 concluido
+Novo mínimo encontrado: tau = 0.25728   fc = 0.093546
+tau = 0.25728 concluido
+Novo mínimo encontrado: tau = 0.266818   fc = 0.0903031
+tau = 0.266818 concluido
+Novo mínimo encontrado: tau = 0.27671   fc = 0.0874399
+tau = 0.27671 concluido
+Novo mínimo encontrado: tau = 0.286969   fc = 0.0844011
+tau = 0.286969 concluido
+Novo mínimo encontrado: tau = 0.297608   fc = 0.0815971
+tau = 0.297608 concluido
+Novo mínimo encontrado: tau = 0.308642   fc = 0.078782
+tau = 0.308642 concluido
+Novo mínimo encontrado: tau = 0.320084   fc = 0.0761154
+tau = 0.320084 concluido
+Novo mínimo encontrado: tau = 0.331951   fc = 0.0736836
+tau = 0.331951 concluido
+Novo mínimo encontrado: tau = 0.344258   fc = 0.0710409
+tau = 0.344258 concluido
+Novo mínimo encontrado: tau = 0.357021   fc = 0.0685808
+tau = 0.357021 concluido
+Novo mínimo encontrado: tau = 0.370257   fc = 0.0663623
+tau = 0.370257 concluido
+Novo mínimo encontrado: tau = 0.383984   fc = 0.0641703
+tau = 0.383984 concluido
+Novo mínimo encontrado: tau = 0.398219   fc = 0.0618106
+tau = 0.398219 concluido
+Novo mínimo encontrado: tau = 0.412983   fc = 0.0598057
+tau = 0.412983 concluido
+Novo mínimo encontrado: tau = 0.428294   fc = 0.0577934
+tau = 0.428294 concluido
+Novo mínimo encontrado: tau = 0.444172   fc = 0.0558683
+tau = 0.444172 concluido
+Novo mínimo encontrado: tau = 0.460639   fc = 0.0540893
+tau = 0.460639 concluido
+Novo mínimo encontrado: tau = 0.477717   fc = 0.0521239
+tau = 0.477717 concluido
+Novo mínimo encontrado: tau = 0.495428   fc = 0.0504107
+tau = 0.495428 concluido
+Novo mínimo encontrado: tau = 0.513795   fc = 0.0487307
+tau = 0.513795 concluido
+Novo mínimo encontrado: tau = 0.532844   fc = 0.0469774
+tau = 0.532844 concluido
+Novo mínimo encontrado: tau = 0.552598   fc = 0.0454276
+tau = 0.552598 concluido
+Novo mínimo encontrado: tau = 0.573085   fc = 0.0438944
+tau = 0.573085 concluido
+Novo mínimo encontrado: tau = 0.594332   fc = 0.0424358
+tau = 0.594332 concluido
+Novo mínimo encontrado: tau = 0.616366   fc = 0.0410647
+tau = 0.616366 concluido
+Novo mínimo encontrado: tau = 0.639217   fc = 0.0397165
+tau = 0.639217 concluido
+Novo mínimo encontrado: tau = 0.662915   fc = 0.0383452
+tau = 0.662915 concluido
+Novo mínimo encontrado: tau = 0.687492   fc = 0.0370457
+tau = 0.687492 concluido
+Novo mínimo encontrado: tau = 0.71298   fc = 0.0357819
+tau = 0.71298 concluido
+Novo mínimo encontrado: tau = 0.739413   fc = 0.0346711
+tau = 0.739413 concluido
+Novo mínimo encontrado: tau = 0.766826   fc = 0.0335423
+tau = 0.766826 concluido
+Novo mínimo encontrado: tau = 0.795255   fc = 0.0324722
+tau = 0.795255 concluido
+Novo mínimo encontrado: tau = 0.824738   fc = 0.0314579
+tau = 0.824738 concluido
+Novo mínimo encontrado: tau = 0.855314   fc = 0.0304309
+tau = 0.855314 concluido
+Novo mínimo encontrado: tau = 0.887024   fc = 0.0294443
+tau = 0.887024 concluido
+Novo mínimo encontrado: tau = 0.919909   fc = 0.0285067
+tau = 0.919909 concluido
+Novo mínimo encontrado: tau = 0.954014   fc = 0.0277202
+tau = 0.954014 concluido
+Novo mínimo encontrado: tau = 0.989383   fc = 0.0267706
+tau = 0.989383 concluido
+Novo mínimo encontrado: tau = 1.02606   fc = 0.0259414
+tau = 1.02606 concluido
+Novo mínimo encontrado: tau = 1.0641   fc = 0.0251249
+tau = 1.0641 concluido
+Novo mínimo encontrado: tau = 1.10355   fc = 0.0243296
+tau = 1.10355 concluido
+Novo mínimo encontrado: tau = 1.14447   fc = 0.0236452
+tau = 1.14447 concluido
+Novo mínimo encontrado: tau = 1.1869   fc = 0.022988
+tau = 1.1869 concluido
+Novo mínimo encontrado: tau = 1.2309   fc = 0.0223257
+tau = 1.2309 concluido
+Novo mínimo encontrado: tau = 1.27653   fc = 0.021654
+tau = 1.27653 concluido
+Novo mínimo encontrado: tau = 1.32386   fc = 0.0209727
+tau = 1.32386 concluido
+Novo mínimo encontrado: tau = 1.37294   fc = 0.0205183
+tau = 1.37294 concluido
+Novo mínimo encontrado: tau = 1.42384   fc = 0.0199261
+tau = 1.42384 concluido
+Novo mínimo encontrado: tau = 1.47663   fc = 0.0193534
+tau = 1.47663 concluido
+Novo mínimo encontrado: tau = 1.53137   fc = 0.0188661
+tau = 1.53137 concluido
+Novo mínimo encontrado: tau = 1.58815   fc = 0.0183967
+tau = 1.58815 concluido
+Novo mínimo encontrado: tau = 1.64702   fc = 0.0179233
+tau = 1.64702 concluido
+Novo mínimo encontrado: tau = 1.70809   fc = 0.0174803
+tau = 1.70809 concluido
+Novo mínimo encontrado: tau = 1.77141   fc = 0.0170976
+tau = 1.77141 concluido
+Novo mínimo encontrado: tau = 1.83708   fc = 0.0166792
+tau = 1.83708 concluido
+Novo mínimo encontrado: tau = 1.90519   fc = 0.016328
+tau = 1.90519 concluido
+Novo mínimo encontrado: tau = 1.97583   fc = 0.0159369
+tau = 1.97583 concluido
+Novo mínimo encontrado: tau = 2.04908   fc = 0.0156958
+tau = 2.04908 concluido
+Novo mínimo encontrado: tau = 2.12504   fc = 0.0154854
+tau = 2.12504 concluido
+Novo mínimo encontrado: tau = 2.20383   fc = 0.0151452
+tau = 2.20383 concluido
+Novo mínimo encontrado: tau = 2.28553   fc = 0.0148782
+tau = 2.28553 concluido
+Novo mínimo encontrado: tau = 2.37027   fc = 0.0146051
+tau = 2.37027 concluido
+Novo mínimo encontrado: tau = 2.45814   fc = 0.0143732
+tau = 2.45814 concluido
+Novo mínimo encontrado: tau = 2.54927   fc = 0.0141886
+tau = 2.54927 concluido
+Novo mínimo encontrado: tau = 2.64378   fc = 0.0140468
+tau = 2.64378 concluido
+Novo mínimo encontrado: tau = 2.7418   fc = 0.0139231
+tau = 2.7418 concluido
+Novo mínimo encontrado: tau = 2.84345   fc = 0.013686
+tau = 2.84345 concluido
+Novo mínimo encontrado: tau = 2.94887   fc = 0.013558
+tau = 2.94887 concluido
+Novo mínimo encontrado: tau = 3.05819   fc = 0.0134372
+tau = 3.05819 concluido
+Novo mínimo encontrado: tau = 3.17157   fc = 0.0133785
+tau = 3.17157 concluido
+Novo mínimo encontrado: tau = 3.28915   fc = 0.0132216
+tau = 3.28915 concluido
+tau = 3.4111 concluido
+Novo mínimo encontrado: tau = 3.53756   fc = 0.0131491
+tau = 3.53756 concluido
+Novo mínimo encontrado: tau = 3.66871   fc = 0.0130753
+tau = 3.66871 concluido
+Novo mínimo encontrado: tau = 3.80472   fc = 0.0129752
+tau = 3.80472 concluido
+tau = 3.94578 concluido
+tau = 4.09206 concluido
+tau = 4.24377 concluido
+tau = 4.4011 concluido
+tau = 4.56427 concluido
+tau = 4.73349 concluido
+tau = 4.90897 concluido
+tau = 5.09097 concluido
+tau = 5.27971 concluido
+tau = 5.47545 concluido
+tau = 5.67845 concluido
+tau = 5.88897 concluido
+tau = 6.1073 concluido
+tau = 6.33372 concluido
+tau = 6.56853 concluido
+tau = 6.81205 concluido
+tau = 7.0646 concluido
+tau = 7.32651 concluido
+tau = 7.59814 concluido
+tau = 7.87983 concluido
+tau = 8.17196 concluido
+tau = 8.47493 concluido
+tau = 8.78913 concluido
+tau = 9.11497 concluido
+tau = 9.4529 concluido
+tau = 9.80336 concluido
+tau = 10.1668 concluido
+tau = 10.5437 concluido
+tau = 10.9346 concluido
+tau = 11.34 concluido
+tau = 11.7604 concluido
+tau = 12.1964 concluido
+tau = 12.6486 concluido
+tau = 13.1175 concluido
+tau = 13.6039 concluido
+tau = 14.1082 concluido
+tau = 14.6312 concluido
+tau = 15.1737 concluido
+tau = 15.7362 concluido
+tau = 16.3196 concluido
+tau = 16.9247 concluido
+tau = 17.5521 concluido
+tau = 18.2029 concluido
+tau = 18.8777 concluido
+tau = 19.5776 concluido
+tau = 20.3034 concluido
+tau = 21.0561 concluido
+tau = 21.8368 concluido
+tau = 22.6463 concluido
+tau = 23.4859 concluido
+tau = 24.3566 concluido
+tau = 25.2596 concluido
+tau = 26.1961 concluido
+tau = 27.1673 concluido
+tau = 28.1745 concluido
+tau = 29.219 concluido
+tau = 30.3023 concluido
+tau = 31.4257 concluido
+tau = 32.5908 concluido
+tau = 33.799 concluido
+tau = 35.0521 concluido
+tau = 36.3516 concluido
+tau = 37.6993 concluido
+tau = 39.097 concluido
+tau = 40.5464 concluido
+tau = 42.0497 concluido
+tau = 43.6086 concluido
+tau = 45.2253 concluido
+tau = 46.902 concluido
+tau = 48.6408 concluido
+tau = 50.4442 concluido
+tau = 52.3143 concluido
+tau = 54.2538 concluido
+tau = 56.2652 concluido
+tau = 58.3512 concluido
+tau = 60.5145 concluido
+tau = 62.758 concluido
+tau = 65.0847 concluido
+tau = 67.4976 concluido
+tau = 70 concluido
+Tempo k=0.2 : 75672 s
+Finalizado k=0.2
+======================================
+Simulações concluídas!
+======================================

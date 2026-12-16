@@ -36,7 +36,7 @@ int main(int argc, char* argv[]) {
     // PARÂMETROS
     // =========================================
 
-    const int N_particulas = 5;
+    const int N_particulas = 2;
 
     const double dt = 1e-3;
     const int Nt = int(T / dt);
@@ -55,12 +55,12 @@ int main(int argc, char* argv[]) {
     // TAUS
     // =========================================
 
-    const int L = 30;
+    const int L = 60;
 
     vector<double> tau(L);
 
-    double tau_min = 0.5;
-    double tau_max = 200.0;
+    double tau_min = 0.08;
+    double tau_max = 60.0;
 
     for (int i = 0; i < L; i++) {
         double log_val = log10(tau_min) + (log10(tau_max) - log10(tau_min))*i/(L - 1);
@@ -78,7 +78,7 @@ int main(int argc, char* argv[]) {
     // LOOP EM TAU
     // =========================================
 
-    for (int l = 0; l < L; l++) {
+    for (int l = 0; l < tau.size(); l++) {
 
         double alpha = 1.0 / tau[l];
 
@@ -87,7 +87,6 @@ int main(int argc, char* argv[]) {
         // =========================================
 
         vector<double> Pr(Nr, 0.0);
-        vector<double> Pr12(Nr, 0.0);
         vector<double> fc_ensaios(N_ensaios, 0.0);
 
         double tempo_junto_tau = 0.0;
@@ -115,7 +114,6 @@ int main(int argc, char* argv[]) {
             // =========================================
 
             vector<double> Pr_private(Nr, 0.0);
-            vector<double> Pr12_private(Nr, 0.0);
 
             double tempo_junto_private = 0.0;
             double tempo_separado_private = 0.0;
@@ -218,7 +216,7 @@ int main(int argc, char* argv[]) {
                 // TRAJETÓRIAS
                 // =========================================
 
-                bool salvar_traj = ((l == 0 || l == L-1) && j == 0);
+                bool salvar_traj = ((l == 0 || l == tau.size() - 1) && j == 0);
 
                 ofstream traj_file;
 
@@ -327,7 +325,7 @@ int main(int argc, char* argv[]) {
                     // SALVAR TRAJETÓRIA
                     // =========================================
 
-                    if (salvar_traj && i % 1000 == 0) {
+                    if (salvar_traj && i % 100 == 0) {
 
                         traj_file << i*dt;
 
@@ -342,7 +340,7 @@ int main(int argc, char* argv[]) {
                     // MEDIDAS
                     // =========================================
 
-                    if (i > Nt/2) {
+                    if (i > Nt/10) {
 
                         // =====================================
                         // Pr(r)
@@ -371,15 +369,7 @@ int main(int argc, char* argv[]) {
 
                                 double dist2 = dx*dx + dy*dy;
 
-                                double dist = sqrt(dist2);
-
-                                int bin_Pr12 = int(dist / dr);
-
-                                if (bin_Pr12 >= 0 && bin_Pr12 < Nr) {
-                                    Pr12_private[bin_Pr12]++;
-                                }
-
-                                double rc = 1.1 * (2.0 * raio_particula);
+                                double rc = raio_particula;
 
                                 if (dist2 < rc*rc){
                                     em_encontro = true;
@@ -464,7 +454,7 @@ int main(int argc, char* argv[]) {
                 // FC FINAL
                 // =========================================
 
-                int Nt_medidas = Nt - (Nt/2 + 1);
+                int Nt_medidas = Nt - (Nt/10 + 1);
 
                 fc_ensaio /= Nt_medidas;
                 fc_ensaios[j] = fc_ensaio;
@@ -481,7 +471,6 @@ int main(int argc, char* argv[]) {
 
                 for (int i = 0; i < Nr; i++) {
                     Pr[i] += Pr_private[i];
-                    Pr12[i] += Pr12_private[i];
                 }
             }
         }
@@ -532,25 +521,7 @@ int main(int argc, char* argv[]) {
         // =========================================
 
         double N_pairs = N_particulas * (N_particulas - 1)/2.0;
-        double N_samples_Pr = (Nt/2) * N_ensaios * N_particulas;
-        double N_samples_Pr12 =(Nt/2) * N_ensaios * N_pairs;
-
-        // =========================================
-        // SALVA Pr12
-        // =========================================
-
-        ofstream file_Pr12("Pr12_tau_"+to_string(tau[l])+".txt");
-
-        for (int i = 0; i < Nr; i++) {
-
-            double r = (i + 0.5) * dr;
-            double area = M_PI * ((i+1)*(i+1) - i*i) * dr * dr;
-            double val = Pr12[i]/(N_samples_Pr12*area);
-
-            file_Pr12 << r << " " << val << endl;
-        }
-
-        file_Pr12.close();
+        double N_samples_Pr = (Nt/10) * N_ensaios * N_particulas;
 
         // =========================================
         // SALVA Pr

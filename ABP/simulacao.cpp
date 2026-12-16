@@ -4,6 +4,7 @@
 #include <random>
 #include <fstream>
 #include <sstream>
+#include <limits>
 #include <omp.h>
 
 using namespace std;
@@ -19,15 +20,16 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
-    double T                = stod(argv[1]);
-    double k                = stod(argv[2]);
-    double raio_particula   = stod(argv[3]);
-    int N_ensaios           = stoi(argv[4]);
+    double T              = stod(argv[1]);
+    double k              = stod(argv[2]);
+    double raio_particula = stod(argv[3]);
+    int N_ensaios         = stoi(argv[4]);
 
     bool ghost_particles = false;
 
     if (argc == 6) {
         string flag = argv[5];
+
         if (flag == "-g")
             ghost_particles = true;
     }
@@ -36,7 +38,7 @@ int main(int argc, char* argv[]) {
     // PARÂMETROS
     // =========================================
 
-    const int N_particulas = 10;
+    const int N_particulas = 2;
 
     const double dt = 1e-3;
     const int Nt = int(T / dt);
@@ -48,22 +50,22 @@ int main(int argc, char* argv[]) {
     // HISTOGRAMAS
     // =========================================
 
-    const int Nr = 100;
-    const double dr = r_max / Nr;
+    const double dr = 0.01;
+    const int Nr = ceil(r_max / dr);
 
     // =========================================
     // TAUS
     // =========================================
 
-    const int L = 50;
+    const int L = 200;
 
     vector<double> tau(L);
 
-    double tau_min = 0.5;
-    double tau_max = 100.0;
+    double tau_min = 0.05;
+    double tau_max = 70.0;
 
     for (int i = 0; i < L; i++) {
-        double log_val = log10(tau_min) + (log10(tau_max) - log10(tau_min))*i/(L - 1);
+        double log_val = log10(tau_min) + (log10(tau_max) - log10(tau_min)) * i / (L - 1);
         tau[i] = pow(10, log_val);
     }
 
@@ -74,13 +76,24 @@ int main(int argc, char* argv[]) {
     ofstream file_fc("fc_vs_tau.txt");
     ofstream file_tempos("tempos_vs_tau.txt");
 
-    // =========================================
+    // ============================================================
+    // TRAJETÓRIA CORRESPONDENTE AO MENOR FC
+    // ============================================================
+
+    double fc_min = numeric_limits<double>::max();
+
+    vector<double> trajectory_min;
+
+    double tau_fc_min = 0.0;
+
+    // ============================================================
     // LOOP EM TAU
-    // =========================================
+    // ============================================================
 
     for (int l = 0; l < L; l++) {
 
         double tau_inv = 1.0 / tau[l];
+
         double coef_noise = sqrt(2.0 * dt * tau_inv);
 
         // =========================================
@@ -88,11 +101,17 @@ int main(int argc, char* argv[]) {
         // =========================================
 
         vector<double> Pr(Nr, 0.0);
-        vector<double> Pr12(Nr, 0.0);
+
         vector<double> fc_ensaios(N_ensaios, 0.0);
 
         double tempo_junto_tau = 0.0;
         double tempo_separado_tau = 0.0;
+
+        // ========================================================
+        // TRAJETÓRIA DO ENSAIO 0 PARA ESTE TAU
+        // ========================================================
+
+        vector<double> trajectory_current;
 
         // =========================================
         // PARALELIZAÇÃO
@@ -100,6 +119,7 @@ int main(int argc, char* argv[]) {
 
         #pragma omp parallel
         {
+
             // =========================================
             // RNG PRIVADO
             // =========================================
@@ -107,15 +127,14 @@ int main(int argc, char* argv[]) {
             random_device rd;
             mt19937 gen(rd() + omp_get_thread_num());
 
-            normal_distribution<> normal(0.0, 1.0);
-            uniform_real_distribution<> uniform(0.0, 1.0);
+            normal_distribution<>normal(0.0, 1.0);
+            uniform_real_distribution<>uniform(0.0, 1.0);
 
             // =========================================
             // HISTOGRAMAS PRIVADOS
             // =========================================
 
             vector<double> Pr_private(Nr, 0.0);
-            vector<double> Pr12_private(Nr, 0.0);
 
             double tempo_junto_private = 0.0;
             double tempo_separado_private = 0.0;
@@ -150,30 +169,36 @@ int main(int argc, char* argv[]) {
                 // =========================================
 
                 vector<double> duracoes_junto;
+
                 vector<double> duracoes_separado;
 
                 bool estado_junto = false;
+
                 bool inicializado_estado = false;
+
                 double duracao_corrente = 0.0;
 
                 // =========================================
                 // CONDIÇÃO INICIAL
                 // =========================================
+
                 const int max_attempts = 10000;
 
                 bool configuracao_valida = false;
 
-                while(!configuracao_valida){
+                while (!configuracao_valida) {
 
                     configuracao_valida = true;
-                
-                    for (int a = 0; a < N_particulas; a++){
+
+                    for (int a = 0;
+                         a < N_particulas;
+                         a++) {
 
                         bool posicao_valida = false;
 
                         int attempts = 0;
 
-                        while (!posicao_valida && attempts < max_attempts){
+                        while (!posicao_valida && attempts < max_attempts) {
 
                             attempts++;
 
@@ -186,60 +211,83 @@ int main(int argc, char* argv[]) {
                             double x_new = r * cos(ang);
                             double y_new = r * sin(ang);
 
-                            theta[a] = 2.0 * M_PI * uniform(gen);
+                            theta[a] =
+                                2.0 *
+                                M_PI *
+                                uniform(gen);
 
-                            for (int b = 0; b < a; b++){
+                            for (int b = 0;
+                                 b < a;
+                                 b++) {
 
-                                double dx = x_new - x[b];
-                                double dy = y_new - y[b];
-                                double dist2 = dx*dx + dy*dy;
+                                double dx =
+                                    x_new - x[b];
 
-                                double min_dist = 2.0 * raio_particula;
+                                double dy =
+                                    y_new - y[b];
 
-                                if (dist2 < min_dist*min_dist) {
-                                    posicao_valida = false;
+                                double dist2 =
+                                    dx * dx +
+                                    dy * dy;
+
+                                double min_dist =
+                                    2.0 *
+                                    raio_particula;
+
+                                if (dist2 <
+                                    min_dist *
+                                    min_dist) {
+
+                                    posicao_valida =
+                                        false;
+
                                     break;
                                 }
                             }
 
-                            if (posicao_valida){
+                            if (posicao_valida) {
+
                                 x[a] = x_new;
                                 y[a] = y_new;
                             }
 
-                            if (!posicao_valida){
-                                    configuracao_valida = false;
-                                    break;
+                            if (!posicao_valida) {
+
+                                configuracao_valida =
+                                    false;
+
+                                break;
                             }
                         }
                     }
                 }
-                // =========================================
-                // TRAJETÓRIAS
-                // =========================================
 
-                bool salvar_traj = ((l == 0 || l == L-1) && j == 0);
+                // =================================================
+                // TRAJETÓRIA
+                // =================================================
 
-                ofstream traj_file;
+                // Somente o primeiro ensaio de cada tau
+                // será armazenado.
+
+                bool salvar_traj = (j == 0);
 
                 if (salvar_traj) {
 
-                    string nome;
+                    // tempo inicial
+                    trajectory_current.push_back(0.0);
 
-                    if (l == 0)
-                        nome = "traj_tau_min.txt";
-                    else
-                        nome = "traj_tau_max.txt";
+                    for (int a = 0;
+                         a < N_particulas;
+                         a++) {
 
-                    traj_file.open(nome);
+                        trajectory_current.push_back(
+                            x[a]
+                        );
 
-                    traj_file << 0.0;
-
-                    for (int a = 0; a < N_particulas; a++) {
-                        traj_file << " " << x[a] << " " << y[a];
+                        trajectory_current.push_back(
+                            y[a]
+                        );
                     }
-
-                    traj_file << endl;
                 }
 
                 // =========================================
@@ -248,97 +296,153 @@ int main(int argc, char* argv[]) {
 
                 for (int i = 1; i < Nt; i++) {
 
-                    // =========================================
+                    // =====================================
                     // RUÍDO
-                    // =========================================
+                    // =====================================
 
                     for (int a = 0; a < N_particulas; a++) {
                         theta[a] += coef_noise * normal(gen);
                     }
 
-                    // =========================================
+                    // =====================================
                     // VELOCIDADES
-                    // =========================================
+                    // =====================================
 
                     for (int a = 0; a < N_particulas; a++) {
+
                         vx[a] = cos(theta[a]);
                         vy[a] = sin(theta[a]);
                     }
 
-                    // =========================================
+                    // =====================================
                     // ZERA FORÇAS
-                    // =========================================
+                    // =====================================
 
-                    fill(Fx.begin(), Fx.end(), 0.0);
-                    fill(Fy.begin(), Fy.end(), 0.0);
+                    fill(
+                        Fx.begin(),
+                        Fx.end(),
+                        0.0
+                    );
 
-                    // =========================================
+                    fill(
+                        Fy.begin(),
+                        Fy.end(),
+                        0.0
+                    );
+
+                    // =====================================
                     // FORÇAS
-                    // =========================================
+                    // =====================================
 
                     if (!ghost_particles) {
 
-                        for (int a = 0; a < N_particulas; a++) {
-                            for (int b = a + 1; b < N_particulas; b++) {
+                        for (int a = 0;
+                             a < N_particulas;
+                             a++) {
 
-                                double dx = x[a] - x[b];
-                                double dy = y[a] - y[b];
+                            for (int b = a + 1;
+                                 b < N_particulas;
+                                 b++) {
 
-                                double dist2 = dx*dx + dy*dy;
+                                double dx =
+                                    x[a] - x[b];
+
+                                double dy =
+                                    y[a] - y[b];
+
+                                double dist2 =
+                                    dx * dx +
+                                    dy * dy;
 
                                 if (dist2 < 1e-24)
                                     continue;
 
-                                double dist = sqrt(dist2);
+                                double dist =
+                                    sqrt(dist2);
 
-                                double overlap = 2.0 * raio_particula - dist;
+                                double overlap =
+                                    2.0 *
+                                    raio_particula -
+                                    dist;
 
                                 if (overlap > 0.0) {
 
-                                    double F = k_i * overlap / dist;
+                                    double F =
+                                        k_i *
+                                        overlap /
+                                        dist;
 
-                                    double Fx_pair = F * dx;
-                                    double Fy_pair = F * dy;
+                                    double Fx_pair =
+                                        F * dx;
 
-                                    Fx[a] += Fx_pair;
-                                    Fy[a] += Fy_pair;
+                                    double Fy_pair =
+                                        F * dy;
 
-                                    Fx[b] -= Fx_pair;
-                                    Fy[b] -= Fy_pair;
+                                    Fx[a] +=
+                                        Fx_pair;
+
+                                    Fy[a] +=
+                                        Fy_pair;
+
+                                    Fx[b] -=
+                                        Fx_pair;
+
+                                    Fy[b] -=
+                                        Fy_pair;
                                 }
                             }
                         }
                     }
 
-                    // =========================================
+                    // =====================================
                     // UPDATE
-                    // =========================================
+                    // =====================================
 
-                    for (int a = 0; a < N_particulas; a++) {
-                        x[a] += vx[a]*dt + Fx[a]*dt - k*dt*x[a];
-                        y[a] += vy[a]*dt + Fy[a]*dt - k*dt*y[a];
+                    for (int a = 0;
+                         a < N_particulas;
+                         a++) {
+
+                        x[a] +=
+                            vx[a] * dt +
+                            Fx[a] * dt -
+                            k * dt * x[a];
+
+                        y[a] +=
+                            vy[a] * dt +
+                            Fy[a] * dt -
+                            k * dt * y[a];
                     }
 
-                    // =========================================
-                    // SALVAR TRAJETÓRIA
-                    // =========================================
+                    // =================================================
+                    // SALVA TRAJETÓRIA
+                    // =================================================
 
-                    if (salvar_traj && i % 1000 == 0) {
+                    // if (salvar_traj &&
+                    //     i % 100 == 0) {
 
-                        traj_file << i*dt;
+                    //     trajectory_current.push_back(
+                    //         i * dt
+                    //     );
 
-                        for (int a = 0; a < N_particulas; a++) {
-                            traj_file << " " << x[a] << " " << y[a];
-                        }
+                    //     for (int a = 0;
+                    //          a < N_particulas;
+                    //          a++) {
 
-                        traj_file << endl;
-                    }
+                    //         trajectory_current.push_back(
+                    //             x[a]
+                    //         );
+
+                    //         trajectory_current.push_back(
+                    //             y[a]
+                    //         );
+                    //     }
+                    // }
 
                     // =========================================
                     // MEDIDAS
                     // =========================================
 
-                    if (i > Nt/2) {
+                    if (i > Nt / 10) {
 
                         // =====================================
                         // Pr(r)
@@ -346,12 +450,13 @@ int main(int argc, char* argv[]) {
 
                         for (int a = 0; a < N_particulas; a++) {
 
-                            double r = sqrt( x[a]*x[a] + y[a]*y[a] );
+                            double r = sqrt(x[a] * x[a] + y[a] * y[a]);
 
                             int bin = int(r / dr);
 
-                            if (bin >= 0 && bin < Nr)
+                            if (bin >= 0 && bin < Nr) {
                                 Pr_private[bin]++;
+                            }
                         }
 
                         // =====================================
@@ -360,26 +465,20 @@ int main(int argc, char* argv[]) {
 
                         bool em_encontro = false;
 
-                        for (int a = 0; a < N_particulas; a++) {
-                            for (int b = a + 1; b < N_particulas; b++) {
+                        for (int a = 0; a < N_particulas; a++){
+
+                            for (int b = a + 1; b < N_particulas; b++){
 
                                 double dx = x[a] - x[b];
                                 double dy = y[a] - y[b];
 
-                                double dist2 = dx*dx + dy*dy;
+                                double dist2 = dx * dx + dy * dy;
 
-                                double dist = sqrt(dist2);
+                                double rc = raio_particula;
 
-                                int bin_Pr12 = int(dist / dr);
-
-                                if (bin_Pr12 >= 0 && bin_Pr12 < Nr) {
-                                    Pr12_private[bin_Pr12]++;
-                                }
-
-                                double rc = 1.1 * (2.0 * raio_particula);
-
-                                if (dist2 < rc*rc)
+                                if (dist2 < rc * rc){
                                     em_encontro = true;
+                                }
                             }
                         }
 
@@ -387,9 +486,9 @@ int main(int argc, char* argv[]) {
                         // FC
                         // =====================================
 
-                        if (em_encontro)
+                        if (em_encontro){
                             fc_ensaio += 1.0;
-
+                        }
                         // =====================================
                         // TEMPOS
                         // =====================================
@@ -405,13 +504,21 @@ int main(int argc, char* argv[]) {
                                 duracao_corrente += dt;
                             }
                             else {
-                                if (estado_junto)
-                                    duracoes_junto.push_back(duracao_corrente);
-                                else
-                                    duracoes_separado.push_back(duracao_corrente);
 
-                                estado_junto = em_encontro;
-                                duracao_corrente = dt;
+                                if (estado_junto)
+                                    duracoes_junto.push_back(
+                                        duracao_corrente
+                                    );
+                                else
+                                    duracoes_separado.push_back(
+                                        duracao_corrente
+                                    );
+
+                                estado_junto =
+                                    em_encontro;
+
+                                duracao_corrente =
+                                    dt;
                             }
                         }
                     }
@@ -421,15 +528,16 @@ int main(int argc, char* argv[]) {
                 // FINALIZA
                 // =========================================
 
-                if (salvar_traj)
-                    traj_file.close();
-
                 if (duracao_corrente > 0.0) {
 
                     if (estado_junto)
-                        duracoes_junto.push_back(duracao_corrente);
+                        duracoes_junto.push_back(
+                            duracao_corrente
+                        );
                     else
-                        duracoes_separado.push_back(duracao_corrente);
+                        duracoes_separado.push_back(
+                            duracao_corrente
+                        );
                 }
 
                 // =========================================
@@ -440,28 +548,42 @@ int main(int argc, char* argv[]) {
 
                 double media_separado = 0.0;
 
-                for (double v : duracoes_junto)
+                for (double v : duracoes_junto) {
                     media_junto += v;
+                }
 
-                for (double v : duracoes_separado)
+                for (double v :
+                     duracoes_separado) {
+
                     media_separado += v;
+                }
 
-                if (!duracoes_junto.empty())
-                    media_junto /= duracoes_junto.size();
+                if (!duracoes_junto.empty()) {
 
-                if (!duracoes_separado.empty())
-                    media_separado /= duracoes_separado.size();
+                    media_junto /=
+                        duracoes_junto.size();
+                }
 
-                tempo_junto_private += media_junto;
-                tempo_separado_private += media_separado;
+                if (!duracoes_separado.empty()) {
+
+                    media_separado /=
+                        duracoes_separado.size();
+                }
+
+                tempo_junto_private +=
+                    media_junto;
+
+                tempo_separado_private +=
+                    media_separado;
 
                 // =========================================
                 // FC FINAL
                 // =========================================
 
-                int Nt_medidas = Nt - (Nt/2 + 1);
+                int Nt_medidas = Nt - (Nt/10 + 1);
 
                 fc_ensaio /= Nt_medidas;
+
                 fc_ensaios[j] = fc_ensaio;
             }
 
@@ -471,30 +593,38 @@ int main(int argc, char* argv[]) {
 
             #pragma omp critical
             {
-                tempo_junto_tau += tempo_junto_private;
-                tempo_separado_tau += tempo_separado_private;
 
-                for (int i = 0; i < Nr; i++) {
-                    Pr[i] += Pr_private[i];
-                    Pr12[i] += Pr12_private[i];
+                tempo_junto_tau +=
+                    tempo_junto_private;
+
+                tempo_separado_tau +=
+                    tempo_separado_private;
+
+                for (int i = 0;
+                     i < Nr;
+                     i++) {
+
+                    Pr[i] +=
+                        Pr_private[i];
                 }
             }
         }
 
-        // =========================================
+        // =========================================================
         // FC MÉDIO
-        // =========================================
+        // =========================================================
 
         double fc_medio = 0.0;
 
-        for (double v : fc_ensaios)
+        for (double v : fc_ensaios) {
             fc_medio += v;
+        }
 
         fc_medio /= N_ensaios;
 
-        // =========================================
+        // =========================================================
         // DESVIO PADRÃO
-        // =========================================
+        // =========================================================
 
         double fc_std = 0.0;
 
@@ -503,76 +633,171 @@ int main(int argc, char* argv[]) {
         }
 
         fc_std /= (N_ensaios - 1);
+
         fc_std = sqrt(fc_std);
 
-        // =========================================
-        // MÉDIAS TEMPOS
-        // =========================================
+        // =========================================================
+        // MÉDIAS DOS TEMPOS
+        // =========================================================
 
         tempo_junto_tau /= N_ensaios;
+
         tempo_separado_tau /= N_ensaios;
 
-        // =========================================
+        // =========================================================
         // SALVA FC
-        // =========================================
+        // =========================================================
 
-        file_fc << tau[l] << " " << fc_medio << " " << fc_std << endl;
+        file_fc
+            << tau[l]
+            << " "
+            << fc_medio
+            << " "
+            << fc_std
+            << endl;
 
-        // =========================================
+        // =========================================================
         // SALVA TEMPOS
-        // =========================================
+        // =========================================================
 
-        file_tempos << tau[l] << " " << tempo_junto_tau << " " << tempo_separado_tau << endl;
+        file_tempos
+            << tau[l]
+            << " "
+            << tempo_junto_tau
+            << " "
+            << tempo_separado_tau
+            << endl;
 
-        // =========================================
-        // NORMALIZAÇÃO
-        // =========================================
+        // =========================================================
+        // DETECTA NOVO MÍNIMO DE FC
+        // =========================================================
 
-        double N_pairs = N_particulas * (N_particulas - 1)/2.0;
-        double N_samples_Pr = (Nt/2) * N_ensaios * N_particulas;
-        double N_samples_Pr12 =(Nt/2) * N_ensaios * N_pairs;
+        if (fc_medio < fc_min) {
 
-        // =========================================
-        // SALVA Pr12
-        // =========================================
+            fc_min = fc_medio;
 
-        ofstream file_Pr12("Pr12_tau_" + to_string(tau[l]) + ".txt");
+            tau_fc_min = tau[l];
 
-        for (int i = 0; i < Nr; i++) {
+            trajectory_min = trajectory_current;
 
-            double r = (i + 0.5) * dr;
-            double area = M_PI * ((i+1)*(i+1) - i*i) * dr * dr;
-            double val = Pr12[i]/(N_samples_Pr12*area);
-
-            file_Pr12 << r << " " << val << endl;
+            cout
+                << "Novo mínimo encontrado: "
+                << "tau = "
+                << tau_fc_min
+                << "   fc = "
+                << fc_min
+                << endl;
         }
 
-        file_Pr12.close();
+        // =========================================================
+        // NORMALIZAÇÃO
+        // =========================================================
 
-        // =========================================
+        double N_pairs =
+            N_particulas *
+            (N_particulas - 1) /
+            2.0;
+
+        double N_samples_Pr =
+            (double)(Nt / 10) *
+            N_ensaios *
+            N_particulas;
+
+        // =========================================================
         // SALVA Pr
-        // =========================================
+        // =========================================================
 
-        ofstream file_Pr( "Pr_tau_" + to_string(tau[l]) + ".txt");
+        ofstream file_Pr(
+            "Pr_tau_" +
+            to_string(tau[l]) +
+            ".txt"
+        );
 
-        for (int i = 0; i < Nr; i++) {
+        for (int i = 0;
+             i < Nr;
+             i++) {
 
-            double r = (i + 0.5) * dr;
-            double area = M_PI * ((i+1)*(i+1) - i*i) * dr * dr;
-            double val = Pr[i]/(N_samples_Pr*area);
+            double r1 =
+                i * dr;
 
-            file_Pr << r << " " << val << endl;
+            double r2 =
+                (i + 1) * dr;
+
+            double r =
+                0.5 * (r1 + r2);
+
+            double area =
+                M_PI *
+                (r2 * r2 - r1 * r1);
+
+            double val =
+                Pr[i] /
+                (N_samples_Pr * area);
+
+            file_Pr
+                << r
+                << " "
+                << val
+                << endl;
         }
 
         file_Pr.close();
-        cout << "tau = " << tau[l] << " concluido" << endl;
+
+        cout
+            << "tau = "
+            << tau[l]
+            << " concluido"
+            << endl;
     }
 
-    // =========================================
+    // =========================================================
+    // SALVA TRAJETÓRIA DO MÍNIMO
+    // =========================================================
+
+    // ofstream traj_min_file("traj_fc_min.txt");
+
+    // int trajectory_size = 1 + 2 * N_particulas;
+
+    // for (size_t i = 0; i < trajectory_min.size(); i += trajectory_size) {
+
+    //     for (int j = 0;
+    //          j < trajectory_size;
+    //          j++) {
+
+    //         if (j > 0){
+    //             traj_min_file << " ";
+    //         }
+            
+    //         traj_min_file << trajectory_min[i + j];
+    //     }
+
+    //     traj_min_file << endl;
+    // }
+
+    // traj_min_file.close();
+
+    // =========================================================
+    // SALVA INFORMAÇÃO SOBRE O MÍNIMO
+    // =========================================================
+
+    // ofstream file_min(
+    //     "fc_min.txt"
+    // );
+
+    // file_min
+    //     << tau_fc_min
+    //     << " "
+    //     << fc_min
+    //     << endl;
+
+    // file_min.close();
+
+    // =========================================================
     // FECHA ARQUIVOS
-    // =========================================
+    // =========================================================
 
     file_fc.close();
+
     file_tempos.close();
 
     return 0;
